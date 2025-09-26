@@ -1,0 +1,330 @@
+# Medical Diagnosis System Configuration
+# Human-in-the-Loop Medical Diagnosis Automation System
+
+# AI Agent Configuration
+agents:
+  symptom_analysis:
+    model: "gpt-4"
+    temperature: 0.1
+    max_tokens: 1500
+    timeout: 30
+    confidence_threshold: 0.7
+    features:
+      - symptom_clustering
+      - severity_assessment
+      - temporal_analysis
+      - pattern_recognition
+
+  medical_history:
+    model: "gpt-4"
+    temperature: 0.1
+    max_tokens: 2000
+    timeout: 45
+    confidence_threshold: 0.8
+    features:
+      - temporal_analysis
+      - risk_factor_identification
+      - family_history_assessment
+      - medication_interactions
+
+  lab_results:
+    model: "gpt-4"
+    temperature: 0.05
+    max_tokens: 1000
+    timeout: 20
+    confidence_threshold: 0.9
+    features:
+      - reference_range_analysis
+      - trend_monitoring
+      - critical_value_detection
+      - correlation_analysis
+
+  imaging_analysis:
+    model: "gpt-4-vision"
+    temperature: 0.1
+    max_tokens: 1500
+    timeout: 60
+    confidence_threshold: 0.8
+    features:
+      - computer_vision
+      - pattern_recognition
+      - abnormality_detection
+      - quantitative_analysis
+
+  differential_diagnosis:
+    model: "gpt-4"
+    temperature: 0.1
+    max_tokens: 2500
+    timeout: 45
+    confidence_threshold: 0.75
+    features:
+      - evidence_based_reasoning
+      - probability_assessment
+      - diagnostic_criteria_matching
+      - differential_ranking
+
+  risk_assessment:
+    model: "gpt-4"
+    temperature: 0.05
+    max_tokens: 1200
+    timeout: 30
+    confidence_threshold: 0.85
+    features:
+      - risk_scoring
+      - urgency_classification
+      - resource_allocation
+      - outcome_prediction
+
+  treatment_recommendation:
+    model: "gpt-4"
+    temperature: 0.1
+    max_tokens: 2000
+    timeout: 40
+    confidence_threshold: 0.8
+    features:
+      - treatment_guidelines_integration
+      - drug_interaction_checking
+      - personalized_recommendations
+      - contraindication_screening
+
+  human_loop_coordinator:
+    model: "gpt-4"
+    temperature: 0.2
+    max_tokens: 1500
+    timeout: 25
+    confidence_threshold: 0.7
+    features:
+      - escalation_logic
+      - expert_matching
+      - workflow_orchestration
+      - feedback_integration
+
+# Workflow Configuration
+workflow:
+  max_processing_time: 300
+  parallel_agents: 5
+  human_escalation_threshold: 0.7
+  retry_attempts: 3
+  state_persistence: true
+  batch_processing: true
+  batch_size: 5
+  timeout_handling: "escalate"
+  error_recovery: true
+
+# Medical Knowledge Base Configuration
+medical_knowledge:
+  icd10_cm_version: "2024"
+  cpt_codes_version: "2024"
+  snomed_ct_version: "2024"
+  knowledge_base_path: "./data/medical_knowledge"
+  reference_ranges_path: "./data/medical_knowledge/reference_ranges.json"
+  treatment_guidelines_path: "./data/medical_knowledge/guidelines/"
+  drug_database_path: "./data/medical_knowledge/drugs/"
+  contraindications_path: "./data/medical_knowledge/contraindications.json"
+
+# Human-in-the-Loop Configuration
+human_loop:
+  enabled: true
+  escalation_rules:
+    - condition: "confidence < 0.7"
+      action: "escalate_to_specialist"
+    - condition: "risk_score > 0.8"
+      action: "escalate_to_emergency"
+    - condition: "multiple_diagnoses"
+      action: "escalate_to_consultation"
+    - condition: "rare_disease_suspected"
+      action: "escalate_to_specialist"
+  
+  expert_assignment:
+    enabled: true
+    specialties:
+      - cardiology
+      - neurology
+      - oncology
+      - pediatrics
+      - emergency_medicine
+      - internal_medicine
+      - radiology
+      - pathology
+    
+    assignment_criteria:
+      - specialty_match
+      - availability
+      - expertise_level
+      - case_complexity
+
+  feedback_collection:
+    enabled: true
+    feedback_types:
+      - diagnosis_accuracy
+      - treatment_appropriateness
+      - confidence_assessment
+      - system_usefulness
+    
+    learning_integration:
+      enabled: true
+      feedback_weight: 0.1
+      model_update_frequency: "daily"
+      performance_tracking: true
+
+# Risk Assessment Configuration
+risk_assessment:
+  high_threshold: 0.8
+  medium_threshold: 0.5
+  low_threshold: 0.2
+  urgency_levels:
+    - critical: 0.9
+    - urgent: 0.7
+    - routine: 0.3
+    - elective: 0.1
+  
+  risk_factors:
+    - age
+    - comorbidities
+    - vital_signs
+    - lab_abnormalities
+    - symptom_severity
+    - medical_history
+
+# Diagnosis Configuration
+diagnosis:
+  confidence_thresholds:
+    high: 0.8
+    medium: 0.6
+    low: 0.4
+  
+  differential_diagnosis:
+    max_diagnoses: 10
+    min_confidence: 0.1
+    evidence_weighting: true
+    temporal_considerations: true
+  
+  validation_rules:
+    - require_symptoms
+    - validate_lab_correlation
+    - check_contraindications
+    - assess_treatment_feasibility
+
+# Treatment Configuration
+treatment:
+  recommendations_enabled: true
+  drug_interaction_checking: true
+  contraindication_screening: true
+  personalized_dosing: true
+  evidence_based_guidelines: true
+  
+  safety_checks:
+    - drug_allergies
+    - drug_interactions
+    - contraindications
+    - dosage_validation
+    - monitoring_requirements
+
+# Imaging Configuration
+imaging:
+  supported_formats:
+    - dicom
+    - jpg
+    - png
+    - tiff
+  
+  analysis_types:
+    - xray
+    - ct
+    - mri
+    - ultrasound
+    - mammography
+  
+  processing:
+    preprocessing: true
+    enhancement: true
+    segmentation: true
+    feature_extraction: true
+
+# Lab Results Configuration
+lab_results:
+  critical_values:
+    enabled: true
+    notification_required: true
+    escalation_threshold: 0.9
+  
+  reference_ranges:
+    age_adjusted: true
+    gender_adjusted: true
+    ethnicity_considered: true
+  
+  trend_analysis:
+    enabled: true
+    min_data_points: 2
+    trend_significance: 0.05
+
+# Compliance and Security
+compliance:
+  hipaa_enabled: true
+  audit_trail: true
+  data_encryption: true
+  access_logging: true
+  data_retention_days: 2555
+  
+  privacy:
+    anonymization: true
+    pii_detection: true
+    data_masking: true
+    consent_tracking: true
+
+# Performance Configuration
+performance:
+  max_concurrent_cases: 10
+  case_processing_timeout: 300
+  memory_optimization: true
+  cache_enabled: true
+  cache_ttl: 3600
+  
+  monitoring:
+    enabled: true
+    metrics_collection: true
+    performance_tracking: true
+    alerting: true
+
+# Error Handling
+error_handling:
+  max_retry_attempts: 3
+  circuit_breaker_enabled: true
+  graceful_degradation: true
+  fallback_mechanisms: true
+  
+  escalation:
+    system_errors: "human_review"
+    timeout_errors: "retry_then_escalate"
+    validation_errors: "correct_and_retry"
+
+# Notification System
+notifications:
+  enabled: true
+  channels:
+    - email: false
+    - sms: false
+    - webhook: false
+    - dashboard: true
+  
+  triggers:
+    - critical_diagnosis
+    - human_escalation_required
+    - system_errors
+    - performance_alerts
+
+# Learning and Improvement
+learning:
+  enabled: true
+  feedback_integration: true
+  model_retraining: true
+  performance_analysis: true
+  
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - human_agreement
+    - processing_time
+    - user_satisfaction
